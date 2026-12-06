@@ -122,4 +122,61 @@ titanic【【‘age’， ‘Fare’】】.mean()
 排列顺序
 - sorted_value() 使用此方法选取按照某一列进行排序 by = 后面跟列名
 - 默认是升序排列，如果要降序排列，就使用 ascending = False
-- 
+
+
+## pandas概述
+
+提供两种类型的数据处理
+- Series： 一维数组，可以保存任何数据类型（整数、字符串、python对象）
+- DataFrame：二维数据结构，类似于二维表格（有行有列）
+
+创建日期范围的index
+
+- date_range()函数
+
+显示DataFrame的索引或列
+- df.index
+- df.columns
+
+
+- 使用to_numpy（）返回基础数据的Nymoy形式，不包含索引或标签
+- 去掉了index 和 columns的数据返回 一个ndarray
+
+- Numpy数组对整个数组只有一种数据类型，而pandas DataFrame每一列都可以有不同的数据类型
+- 当调用 DataFrame.to_numpy()时，pandas会找到一个能够容纳DataFrame中所有的数据类型Numpy数据类型
+- 包含时间戳、浮点数、整数、字符串等不同类型的混合数据，由于数据类型不统一，最终numpy数据的数据类型为object
+
+
+dataFrame 如何进行转置
+
+- df.T 转置完成
+
+按照axis 对数据进行排序
+- sort_index（）
+- axis = 0 ，按照行
+- axis = 1 ，按照列
+
+按照值来排序
+- sort_values()
+
+## 数据的选择
+
+- 只是简单拿出每一列 df【“columns”】 or df.columns ，由 dataFrame数据格式变成了series格式
+- 对于 DataFrame,传递切片：会选择匹配的行： data[1:3]，会把第二行和第三行的数据显示出来
+- 第二种选择行的方法，也可以根据标签来使用
+
+选择匹配标签的行
+
+- df.loc[dates[0]] 使用 loc[]
+- - 要拿出指定的列和行 loc【：，【‘columns’】】
+
+选择表中某一个数据拿出
+
+- at【'行标签'，'列标签’】
+
+根据位置来选定
+
+- df.iloc[]
+- iat[]
+
+根据布尔索引来取数据
